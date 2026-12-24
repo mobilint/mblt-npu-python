@@ -143,7 +143,7 @@ def _topology_for_target(target_device: Optional[str]) -> tuple[int, int]:
 
     Args:
         target_device: The board identifier from the caller's config
-            (``"aries-rb"``, ``"regulus-rb-usb"``, legacy ``"aries"`` /
+            (``"aries-rb"``, ``"aries-rc"``, ``"regulus-rb-usb"``, legacy ``"aries"`` /
             ``"regulus"``, ...), or ``None`` when the caller has not
             declared one. Case-insensitive.
 

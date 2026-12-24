@@ -92,6 +92,7 @@ def normalize_target_device(target_device: str) -> str:
     )
     if normalized not in {
         "aries-rb",
+        "aries-rc",
         "regulus-ra",
         "regulus-rb",
         "regulus-ra-usb",
@@ -218,6 +219,7 @@ class MobilintNPUBackend:
     default_target_device = DEFAULT_TARGET_DEVICE
     supported_target_devices = (
         "aries-rb",
+        "aries-rc",
         "regulus-ra",
         "regulus-rb",
         "regulus-ra-usb",
@@ -1521,10 +1523,10 @@ class MobilintNPUBackend:
 
 
 class MobilintAriesBackend(MobilintNPUBackend):
-    """Aries backend: supports all core modes and the two-cluster topology."""
+    """Aries backend (aries-rb, aries-rc): all core modes, two-cluster topology."""
 
     default_target_device = "aries-rb"
-    supported_target_devices = ("aries-rb",)
+    supported_target_devices = ("aries-rb", "aries-rc")
 
     def _configure_core_mode(self, mc: "ModelConfig") -> None:
         """Compatibility helper used by integrations that configure a raw ModelConfig."""
@@ -1639,6 +1641,7 @@ class MobilintRegulusBackend(MobilintNPUBackend):
 
 BACKEND_CLASSES = {
     "aries-rb": MobilintAriesBackend,
+    "aries-rc": MobilintAriesBackend,
     "regulus-ra": MobilintRegulusBackend,
     "regulus-rb": MobilintRegulusBackend,
     "regulus-ra-usb": MobilintRegulusBackend,

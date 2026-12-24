@@ -17,6 +17,7 @@ from mblt_npu.npu_target import _UNSET, NPUTargetSpec
     ("target_device", "backend_class"),
     [
         ("aries-rb", MobilintAriesBackend),
+        ("aries-rc", MobilintAriesBackend),
         ("regulus-ra", MobilintRegulusBackend),
         ("regulus-rb", MobilintRegulusBackend),
         ("regulus-ra-usb", MobilintRegulusBackend),
@@ -495,6 +496,16 @@ def test_spec_with_override_preserves_regulus_topology(target_device: str) -> No
     assert list(derived.cores) == ["1:0:0"]
 
 
+def test_from_kwargs_sugar_uses_aries_topology_for_aries_rc() -> None:
+    """Expand ``dev_no`` sugar to the Aries 2×4 grid for ``aries-rc``."""
+
+    spec = NPUTargetSpec.from_kwargs(
+        {"target_device": "aries-rc", "core_mode": "single"}
+    )
+
+    assert len(spec.cores) == 8
+
+
 def test_from_kwargs_sugar_uses_aries_topology_by_default() -> None:
     """Fall back to Aries 2×4 sugar when no ``target_device`` is declared.
 
@@ -520,7 +531,14 @@ def test_from_kwargs_sugar_uses_aries_topology_by_default() -> None:
 
 @pytest.mark.parametrize(
     "target_device",
-    ["aries-rb", "regulus-ra", "regulus-rb", "regulus-ra-usb", "regulus-rb-usb"],
+    [
+        "aries-rb",
+        "aries-rc",
+        "regulus-ra",
+        "regulus-rb",
+        "regulus-ra-usb",
+        "regulus-rb-usb",
+    ],
 )
 def test_create_passes_target_device_to_accelerator(
     monkeypatch: pytest.MonkeyPatch, target_device: str
