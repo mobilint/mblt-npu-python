@@ -95,8 +95,10 @@ def normalize_target_device(target_device: str) -> str:
         "aries-rc",
         "regulus-ra",
         "regulus-rb",
+        "regulus-rc",
         "regulus-ra-usb",
         "regulus-rb-usb",
+        "regulus-rc-usb",
     }:
         raise ValueError(f"unknown target_device {target_device!r}")
     return normalized
@@ -222,8 +224,10 @@ class MobilintNPUBackend:
         "aries-rc",
         "regulus-ra",
         "regulus-rb",
+        "regulus-rc",
         "regulus-ra-usb",
         "regulus-rb-usb",
+        "regulus-rc-usb",
     )
 
     def __new__(cls, *args: Any, **kwargs: Any):
@@ -1554,8 +1558,10 @@ class MobilintRegulusBackend(MobilintNPUBackend):
     supported_target_devices = (
         "regulus-ra",
         "regulus-rb",
+        "regulus-rc",
         "regulus-ra-usb",
         "regulus-rb-usb",
+        "regulus-rc-usb",
     )
     num_of_clusters = 1
     num_of_cores_in_cluster = 1
@@ -1644,8 +1650,10 @@ BACKEND_CLASSES = {
     "aries-rc": MobilintAriesBackend,
     "regulus-ra": MobilintRegulusBackend,
     "regulus-rb": MobilintRegulusBackend,
+    "regulus-rc": MobilintRegulusBackend,
     "regulus-ra-usb": MobilintRegulusBackend,
     "regulus-rb-usb": MobilintRegulusBackend,
+    "regulus-rc-usb": MobilintRegulusBackend,
 }
 
 

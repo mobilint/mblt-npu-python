@@ -12,16 +12,22 @@ from mblt_npu import MobilintAriesBackend, MobilintNPUBackend, MobilintRegulusBa
 import mblt_npu.npu_backend as npu_backend
 from mblt_npu.npu_target import _UNSET, NPUTargetSpec
 
+REGULUS_TARGETS = (
+    "regulus-ra",
+    "regulus-rb",
+    "regulus-rc",
+    "regulus-ra-usb",
+    "regulus-rb-usb",
+    "regulus-rc-usb",
+)
+
 
 @pytest.mark.parametrize(
     ("target_device", "backend_class"),
     [
         ("aries-rb", MobilintAriesBackend),
         ("aries-rc", MobilintAriesBackend),
-        ("regulus-ra", MobilintRegulusBackend),
-        ("regulus-rb", MobilintRegulusBackend),
-        ("regulus-ra-usb", MobilintRegulusBackend),
-        ("regulus-rb-usb", MobilintRegulusBackend),
+        *((target, MobilintRegulusBackend) for target in REGULUS_TARGETS),
     ],
 )
 def test_target_device_selects_the_product_backend(
@@ -79,10 +85,7 @@ def test_default_target_device_is_aries_rb() -> None:
     assert backend.target_device == "aries-rb"
 
 
-@pytest.mark.parametrize(
-    "target_device",
-    ["regulus-ra", "regulus-rb", "regulus-ra-usb", "regulus-rb-usb"],
-)
+@pytest.mark.parametrize("target_device", REGULUS_TARGETS)
 def test_positional_target_device_selects_the_product_backend(
     target_device: str,
 ) -> None:
@@ -420,10 +423,7 @@ def test_regulus_auto_positional_empty_cluster_targets_are_canonicalized() -> No
     assert backend.to_dict()["target_clusters"] == ["0:0"]
 
 
-@pytest.mark.parametrize(
-    "target_device",
-    ["regulus-ra", "regulus-rb", "regulus-ra-usb", "regulus-rb-usb"],
-)
+@pytest.mark.parametrize("target_device", REGULUS_TARGETS)
 def test_regulus_dev_no_sugar_expands_to_single_core(target_device: str) -> None:
     """Expand Regulus ``dev_no`` sugar to its one-core topology, not Aries's grid.
 
@@ -447,10 +447,7 @@ def test_regulus_dev_no_sugar_respects_device_list() -> None:
     assert set(backend.to_dict()["target_cores"]) == {"0:0:0", "1:0:0"}
 
 
-@pytest.mark.parametrize(
-    "target_device",
-    ["regulus-ra", "regulus-rb", "regulus-ra-usb", "regulus-rb-usb"],
-)
+@pytest.mark.parametrize("target_device", REGULUS_TARGETS)
 def test_from_kwargs_sugar_uses_regulus_topology(target_device: str) -> None:
     """Populate ``dev_no`` sugar with Regulus topology at the config layer.
 
@@ -470,10 +467,7 @@ def test_from_kwargs_sugar_uses_regulus_topology(target_device: str) -> None:
     assert list(spec.cores) == ["0:0:0"]
 
 
-@pytest.mark.parametrize(
-    "target_device",
-    ["regulus-ra", "regulus-rb", "regulus-ra-usb", "regulus-rb-usb"],
-)
+@pytest.mark.parametrize("target_device", REGULUS_TARGETS)
 def test_spec_with_override_preserves_regulus_topology(target_device: str) -> None:
     """Keep a Regulus spec's board identity across a derived ``_with`` override.
 
@@ -529,17 +523,7 @@ def test_from_kwargs_sugar_uses_aries_topology_by_default() -> None:
     ]
 
 
-@pytest.mark.parametrize(
-    "target_device",
-    [
-        "aries-rb",
-        "aries-rc",
-        "regulus-ra",
-        "regulus-rb",
-        "regulus-ra-usb",
-        "regulus-rb-usb",
-    ],
-)
+@pytest.mark.parametrize("target_device", ["aries-rb", "aries-rc", *REGULUS_TARGETS])
 def test_create_passes_target_device_to_accelerator(
     monkeypatch: pytest.MonkeyPatch, target_device: str
 ) -> None:

@@ -56,12 +56,12 @@ finally:
 
 `MobilintNPUBackend` selects the appropriate implementation from
 `target_device` (default: `"aries-rb"`). `"aries-rb"` and `"aries-rc"` select
-`MobilintAriesBackend`; `"regulus-ra"`, `"regulus-rb"`, `"regulus-ra-usb"`, and
-`"regulus-rb-usb"` select `MobilintRegulusBackend`. The former generic values
-`"aries"` (still `"aries-rb"`) and `"regulus"` remain accepted when loading
-older configurations. The board name is forwarded unchanged to
-`qbruntime.Accelerator` so the runtime opens the matching device (requires
-`mobilint-qb-runtime>=1.4.0`).
+`MobilintAriesBackend`. `"regulus-ra"`, `"regulus-rb"`, `"regulus-rc"` and their
+USB variants (`"regulus-ra-usb"`, `"regulus-rb-usb"`, `"regulus-rc-usb"`) select
+`MobilintRegulusBackend`. The legacy aliases `"aries"` and `"regulus"` still
+resolve to `"aries-rb"` and `"regulus-ra"`, respectively. The resolved board
+name is forwarded to `qbruntime.Accelerator` (`mobilint-qb-runtime>=1.4.0`).
+For RC boards, use a runtime build that recognizes the requested RC target.
 `backend_class_for()` and `BACKEND_CLASSES` are available for integrations that
 need to inspect the supported targets.
 
