@@ -148,9 +148,9 @@ def _topology_for_target(target_device: Optional[str]) -> tuple[int, int]:
             declared one. Case-insensitive.
 
     Returns:
-        ``(2, 4)`` for Aries (and the historical unspecified default so
+        ``(2, 4)`` for ARIES (and the historical unspecified default so
         callers with legacy configs keep the same sugar expansion); ``(1, 1)``
-        for every Regulus variant, including USB devices and the ``regulus``
+        for every REGULUS target, including USB devices and the ``regulus``
         family alias.
     """
     if target_device and target_device.lower().startswith("regulus"):

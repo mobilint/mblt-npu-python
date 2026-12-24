@@ -59,9 +59,9 @@ finally:
 `MobilintAriesBackend`. `"regulus-ra"`, `"regulus-rb"`, `"regulus-rc"` and their
 USB variants (`"regulus-ra-usb"`, `"regulus-rb-usb"`, `"regulus-rc-usb"`) select
 `MobilintRegulusBackend`. The legacy aliases `"aries"` and `"regulus"` still
-resolve to `"aries-rb"` and `"regulus-ra"`, respectively. The resolved board
-name is forwarded to `qbruntime.Accelerator` (`mobilint-qb-runtime>=1.4.0`).
-For RC boards, use a runtime build that recognizes the requested RC target.
+resolve to `"aries-rb"` and `"regulus-ra"`, respectively. The resolved
+`target_device` is forwarded to `qbruntime.Accelerator` (`mobilint-qb-runtime>=1.4.0`).
+Use a runtime build that recognizes the selected `target_device`.
 `backend_class_for()` and `BACKEND_CLASSES` are available for integrations that
 need to inspect the supported targets.
 

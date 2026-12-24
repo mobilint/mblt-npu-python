@@ -491,7 +491,7 @@ def test_spec_with_override_preserves_regulus_topology(target_device: str) -> No
 
 
 def test_from_kwargs_sugar_uses_aries_topology_for_aries_rc() -> None:
-    """Expand ``dev_no`` sugar to the Aries 2×4 grid for ``aries-rc``."""
+    """Expand ``dev_no`` sugar to the ARIES 2×4 grid for ``aries-rc``."""
 
     spec = NPUTargetSpec.from_kwargs(
         {"target_device": "aries-rc", "core_mode": "single"}

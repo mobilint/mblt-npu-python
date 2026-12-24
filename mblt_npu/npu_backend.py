@@ -1527,7 +1527,7 @@ class MobilintNPUBackend:
 
 
 class MobilintAriesBackend(MobilintNPUBackend):
-    """Aries backend (aries-rb, aries-rc): all core modes, two-cluster topology."""
+    """ARIES backend for ``aries-rb`` and ``aries-rc``: all core modes, two clusters."""
 
     default_target_device = "aries-rb"
     supported_target_devices = ("aries-rb", "aries-rc")
