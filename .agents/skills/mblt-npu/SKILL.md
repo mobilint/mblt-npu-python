@@ -16,9 +16,10 @@ description: >-
    For multi-slot backends, `max_batch_size` is aggregate capacity; keep slot-zero handles writable,
    accept only non-boolean integers from 1 through 1024, cap each backend at 64 model slots,
    preserve `infer_slot()`, and roll back every slot after allocation or launch failure.
-3. Normalize legacy `aries`/`regulus` target values to board identifiers. Accepted boards are
-   `aries-rb`, `regulus-ra`, `regulus-rb`, `regulus-ra-usb`, and `regulus-rb-usb`. Forward the
-   resolved board name to `qbruntime.Accelerator` as its first positional argument, which requires
+3. Normalize legacy `aries`/`regulus` aliases. Accepted `target_device` values are
+   `aries-rb`, `aries-rc`, `regulus-ra`, `regulus-rb`, `regulus-rc`, `regulus-ra-usb`,
+   `regulus-rb-usb`, and `regulus-rc-usb`. Forward the resolved `target_device` to
+   `qbruntime.Accelerator` as its first positional argument, which requires
    `mobilint-qb-runtime>=1.4.0`. `dev_no` sugar expansion in `NPUTargetSpec.from_kwargs` /
    `NPUTargetSpecPending.finalize` is board-aware: Aries expands to its 2×4 grid, every Regulus
    variant expands to its sole `d:0:0` core. Thread `target_device` through any new spec entry

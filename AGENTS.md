@@ -30,8 +30,9 @@ aligned with that floor before using newer language syntax or standard-library A
   from 1 through 1024 and cap the derived allocation at 64 model slots. Keep
   allocation rollback and `infer_slot()` deterministic across all slots.
 - Normalize legacy `aries` to `aries-rb` and `regulus` to `regulus-ra`. Supported
-  board identifiers are `aries-rb`, `regulus-ra`, `regulus-rb`, `regulus-ra-usb`,
-  and `regulus-rb-usb`. The board name is passed as the first argument to
+  `target_device` values are `aries-rb`, `aries-rc`, `regulus-ra`, `regulus-rb`,
+  `regulus-rc`, `regulus-ra-usb`, `regulus-rb-usb`, and `regulus-rc-usb`.
+  The resolved `target_device` is passed unchanged as the first argument to
   `qbruntime.Accelerator`, so `mobilint-qb-runtime>=1.4.0` is required.
 - `dev_no` sugar expansion in `NPUTargetSpec.from_kwargs` /
   `NPUTargetSpecPending.finalize` is board-aware: Aries expands to its 2×4

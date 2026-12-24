@@ -143,15 +143,15 @@ def _topology_for_target(target_device: Optional[str]) -> tuple[int, int]:
 
     Args:
         target_device: The board identifier from the caller's config
-            (``"aries-rb"``, ``"regulus-rb-usb"``, legacy ``"aries"`` /
+            (``"aries-rb"``, ``"aries-rc"``, ``"regulus-rb-usb"``, legacy ``"aries"`` /
             ``"regulus"``, ...), or ``None`` when the caller has not
             declared one. Case-insensitive.
 
     Returns:
-        ``(2, 4)`` for Aries (and the historical unspecified default so
+        ``(2, 4)`` for ARIES (and the historical unspecified default so
         callers with legacy configs keep the same sugar expansion); ``(1, 1)``
-        for every Regulus variant (RA / RB / RA-USB / RB-USB, the ``regulus``
-        family alias, and any future ``regulus-*`` addition).
+        for every REGULUS target, including USB devices and the ``regulus``
+        family alias.
     """
     if target_device and target_device.lower().startswith("regulus"):
         return (1, 1)
